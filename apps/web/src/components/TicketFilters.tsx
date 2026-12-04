@@ -20,7 +20,7 @@ const FilterSelect = ({ name, value, options, onChange }: FilterSelectProps) => 
       aria-label={`กรองตาม${name}`}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="appearance-none rounded-sm border border-line-strong bg-surface py-1 pr-7 pl-2.5 text-sm hover:bg-paper"
+      className="field-sizing-content appearance-none rounded-sm border border-line-strong bg-surface py-1 pr-7 pl-2.5 text-sm hover:bg-paper"
     >
       <option value="">{name}: ทั้งหมด</option>
       {options.map((option) => (

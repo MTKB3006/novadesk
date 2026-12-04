@@ -77,7 +77,11 @@ export const TicketListPage = () => {
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return
-        const message = error instanceof Error ? error.message : 'โหลดรายการ Ticket ไม่สำเร็จ'
+        // TypeError คือเชื่อมต่อไม่ได้ ส่วน Error อื่นใช้ข้อความตามที่ API ตอบ
+        const message =
+          error instanceof Error && !(error instanceof TypeError)
+            ? error.message
+            : 'โหลดรายการ Ticket ไม่สำเร็จ ตรวจการเชื่อมต่อ แล้วโหลดหน้านี้อีกครั้ง'
         setState({ kind: 'error', message })
       })
     return () => controller.abort()
@@ -135,7 +139,7 @@ export const TicketListPage = () => {
 
         {state.kind === 'error' && (
           <p role="alert" className="rounded-md border border-line bg-surface px-4 py-3">
-            {state.message} ตรวจว่า API ทำงานอยู่ (npm run dev) แล้วโหลดหน้านี้อีกครั้ง
+            {state.message}
           </p>
         )}
 
