@@ -45,7 +45,6 @@ export const NewTicketDialog = ({ customers, onCreated, onClose }: NewTicketDial
   }, [])
 
   useEffect(() => {
-    setContracts([])
     if (!customerId) return
     const controller = new AbortController()
     getJson<{ items: Contract[] }>(
@@ -112,6 +111,7 @@ export const NewTicketDialog = ({ customers, onCreated, onClose }: NewTicketDial
             onChange={(event) => {
               setCustomerId(event.target.value)
               setContractId('')
+              setContracts([])
               setError('')
             }}
           >
