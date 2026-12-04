@@ -8,9 +8,9 @@ const navItems = [
 
 export const AppLayout = () => (
   <div className="grid min-h-screen grid-cols-[232px_1fr]">
-    <aside className="flex flex-col gap-6 bg-ink px-3 py-5">
-      <div className="flex items-center gap-2 px-3 text-lg font-semibold text-surface">
-        <span aria-hidden="true" className="size-5 rounded-full border-3 border-surface" />
+    <aside className="flex flex-col bg-ink px-3 py-4">
+      <div className="flex items-center gap-2 px-3 pt-2 pb-6 text-lg font-bold text-surface">
+        <span aria-hidden="true" className="size-5.5 rounded-full border-3 border-surface" />
         NovaDesk
       </div>
       <nav aria-label="เมนูหลัก">
@@ -20,7 +20,7 @@ export const AppLayout = () => (
               <NavLink
                 to={to}
                 className={({ isActive }) =>
-                  `flex items-center gap-2.5 rounded-md px-3 py-2 text-nav-text hover:bg-surface/5 ${
+                  `flex items-center gap-2.5 rounded-sm px-3 py-1.5 text-nav-text hover:bg-surface/5 ${
                     isActive ? 'bg-surface/10 font-semibold text-surface' : ''
                   }`
                 }
@@ -33,7 +33,7 @@ export const AppLayout = () => (
         </ul>
       </nav>
     </aside>
-    <main className="min-w-0 px-8 py-7">
+    <main className="flex min-w-0 flex-col">
       <Outlet />
     </main>
   </div>
