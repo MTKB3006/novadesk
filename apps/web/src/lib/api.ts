@@ -4,6 +4,18 @@ export type ContractTier = 'premium' | 'standard' | 'basic'
 export type TicketStatus =
   'new' | 'acknowledged' | 'in_progress' | 'en_route' | 'waiting_customer' | 'resolved'
 export type SlaState = 'ok' | 'risk' | 'breach' | 'paused'
+export type TicketChannel = 'phone' | 'email' | 'line' | 'portal'
+
+export type Customer = { id: string; name: string }
+export type Contract = { id: string; number: string; tier: ContractTier }
+export type NewTicketInput = {
+  customerId: string
+  contractId: string
+  title: string
+  priority: number
+  channel: TicketChannel
+  requiresOnsite: boolean
+}
 
 export type TicketListItem = {
   id: number
@@ -17,15 +29,25 @@ export type TicketListItem = {
   contract: { id: string; number: string; tier: ContractTier; tierLabel: string }
   engineer: { id: string; name: string; initials: string } | null
   sla: { state: SlaState; label: string; target: string; usedPercent: number }
+  contractNumberMatched: boolean
 }
 
 type ApiError = { error: { code: string; message: string } }
 
-export const getJson = async <T>(path: string, signal?: AbortSignal): Promise<T> => {
-  const res = await fetch(path, { signal })
+const request = async <T>(path: string, init: RequestInit): Promise<T> => {
+  const res = await fetch(path, init)
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as ApiError | null
     throw new Error(body?.error.message ?? `เรียก ${path} ไม่สำเร็จ (${res.status})`)
   }
   return (await res.json()) as T
 }
+
+export const getJson = <T>(path: string, signal?: AbortSignal) => request<T>(path, { signal })
+
+export const postJson = <T>(path: string, body: unknown) =>
+  request<T>(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body)
+  })

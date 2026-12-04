@@ -18,6 +18,9 @@ export const TICKET_STATUSES = [
 ] as const
 export type TicketStatus = (typeof TICKET_STATUSES)[number]
 
+export const TICKET_CHANNELS = ['phone', 'email', 'line', 'portal'] as const
+export type TicketChannel = (typeof TICKET_CHANNELS)[number]
+
 export const ENGINEER_TEAMS = ['network', 'server', 'onsite'] as const
 export type EngineerTeam = (typeof ENGINEER_TEAMS)[number]
 
@@ -92,6 +95,8 @@ export const tickets = sqliteTable(
     status: text('status', { enum: TICKET_STATUSES }).notNull().default('new'),
     requiresOnsite: integer('requires_onsite', { mode: 'boolean' }).notNull().default(false),
     engineerId: text('engineer_id').references(() => engineers.id),
+    // ช่องทางที่ลูกค้าแจ้งเหตุ
+    channel: text('channel', { enum: TICKET_CHANNELS }).notNull().default('phone'),
     // เหตุผลที่หยุดนับ SLA เมื่อสถานะเป็น waiting_customer เช่น "รออนุมัติ Downtime"
     pausedReason: text('paused_reason'),
     reportedAt: text('reported_at').notNull(),
